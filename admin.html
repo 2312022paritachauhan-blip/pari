@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center | VVWU Fest 2026</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --admin-primary: #0f172a;
+            --admin-accent: #ec4899;
+            --sidebar-width: 260px;
+        }
+
+        body { font-family: 'Outfit', sans-serif; background-color: #f1f5f9; }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            background: var(--admin-primary);
+            z-index: 1000;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 5px 15px;
+            transition: 0.3s;
+        }
+
+        .admin-nav-link:hover, .admin-nav-link.active {
+            background: rgba(236, 72, 153, 0.15);
+            color: white;
+        }
+
+        .data-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        tr:hover { background-color: #f8fafc; }
+
+        .search-bar {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="p-6">
+            <span class="text-2xl font-black text-white tracking-tighter">ADMIN<span class="text-pink-500">CORE</span></span>
+        </div>
+        
+        <nav class="mt-4">
+            <a href="#" class="admin-nav-link active"><i class="fas fa-chart-pie"></i> Insights</a>
+            <a href="#" class="admin-nav-link"><i class="fas fa-users"></i> Registrations</a>
+            <a href="#" class="admin-nav-link"><i class="fas fa-calendar-alt"></i> Event Manager</a>
+            <a href="#" class="admin-nav-link"><i class="fas fa-credit-card"></i> Transactions</a>
+            <a href="#" class="admin-nav-link"><i class="fas fa-envelope-open-text"></i> Notifications</a>
+            
+            <div class="mt-10 px-6 mb-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Controls</div>
+            <a href="#" class="admin-nav-link"><i class="fas fa-cog"></i> System Settings</a>
+            <a href="#" class="admin-nav-link"><i class="fas fa-shield-alt"></i> Security Logs</a>
+            <a href="index.html" class="admin-nav-link text-pink-400 mt-20"><i class="fas fa-power-off"></i> Exit Admin</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-black text-slate-800">Event Overview</h1>
+                <p class="text-slate-400 text-sm">Fest 2026 Management System Status: <span class="text-green-500 font-bold">Live</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <input type="text" placeholder="Search entries..." class="search-bar text-sm outline-none">
+                <button class="bg-slate-800 text-white p-2.5 rounded-xl"><i class="fas fa-download"></i> Export Data</button>
+            </div>
+        </header>
+
+        <div class="row g-6 mb-8">
+            <div class="col-md-3">
+                <div class="data-card">
+                    <p class="text-slate-400 text-xs font-bold uppercase mb-2">Total Revenue</p>
+                    <h2 class="text-3xl font-black text-slate-800">₹4,85,200</h2>
+                    <div class="mt-2 text-green-500 text-xs font-bold"><i class="fas fa-arrow-up mr-1"></i> 12% vs Yesterday</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="data-card">
+                    <p class="text-slate-400 text-xs font-bold uppercase mb-2">Total Participants</p>
+                    <h2 class="text-3xl font-black text-slate-800">4,852</h2>
+                    <div class="mt-2 text-pink-500 text-xs font-bold"><i class="fas fa-users mr-1"></i> 152 pending verification</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="data-card">
+                    <p class="text-slate-400 text-xs font-bold uppercase mb-2">Event Capacity</p>
+                    <h2 class="text-3xl font-black text-slate-800">82%</h2>
+                    <div class="mt-2 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-blue-500 h-full" style="width: 82%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="data-card">
+                    <p class="text-slate-400 text-xs font-bold uppercase mb-2">Server Load</p>
+                    <h2 class="text-3xl font-black text-slate-800">14ms</h2>
+                    <div class="mt-2 text-green-500 text-xs font-bold"><i class="fas fa-check-circle mr-1"></i> Optimal Performance</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container shadow-sm">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="font-black text-slate-800">Recent Registrations</h3>
+                <button class="text-pink-600 font-bold text-sm hover:underline">View Full Database</button>
+            </div>
+            <table class="w-full text-left">
+                <thead class="bg-slate-50">
+                    <tr class="text-slate-500 text-[11px] uppercase tracking-widest">
+                        <th class="px-6 py-4">Student Name</th>
+                        <th class="px-6 py-4">Student ID</th>
+                        <th class="px-6 py-4">Event Category</th>
+                        <th class="px-6 py-4">Payment</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                    <tr>
+                        <td class="px-6 py-4 flex items-center gap-3">
+                            <img src="https://ui-avatars.com/api/?name=Ananya+Sharma&background=fce7f3&color=ec4899" class="w-8 h-8 rounded-lg">
+                            <span class="font-bold text-slate-700">Ananya Sharma</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500 font-mono">VV-2026-045</td>
+                        <td class="px-6 py-4"><span class="text-pink-600 font-bold">Cultural</span></td>
+                        <td class="px-6 py-4 font-bold">₹100</td>
+                        <td class="px-6 py-4"><span class="status-pill bg-green-100 text-green-700">Verified</span></td>
+                        <td class="px-6 py-4"><button class="text-slate-400 hover:text-pink-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 flex items-center gap-3">
+                            <img src="https://ui-avatars.com/api/?name=Riya+Patel&background=eff6ff&color=3b82f6" class="w-8 h-8 rounded-lg">
+                            <span class="font-bold text-slate-700">Riya Patel</span>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500 font-mono">VV-2026-112</td>
+                        <td class="px-6 py-4"><span class="text-blue-600 font-bold">Technical</span></td>
+                        <td class="px-6 py-4 font-bold">₹100</td>
+                        <td class="px-6 py-4"><span class="status-pill bg-yellow-100 text-yellow-700">Pending</span></td>
+                        <td class="px-6 py-4"><button class="text-slate-400 hover:text-pink-600"><i class="fas fa-ellipsis-h"></i></button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-6 mt-8">
+            <div class="col-lg-6">
+                <div class="data-card h-full">
+                    <h3 class="font-black text-slate-800 mb-6">System Health</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
+                            <span class="text-sm font-bold text-slate-600">Payment Gateway</span>
+                            <span class="text-green-500 font-bold text-xs">Active</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
+                            <span class="text-sm font-bold text-slate-600">SMS Notifications</span>
+                            <span class="text-green-500 font-bold text-xs">98% Success</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
+                            <span class="text-sm font-bold text-slate-600">Admin Session Timeout</span>
+                            <span class="text-slate-400 font-bold text-xs">30 mins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="data-card bg-slate-800 text-white border-none">
+                    <h3 class="font-black mb-4">Send Broadcast</h3>
+                    <p class="text-slate-400 text-sm mb-4">Message all registered participants via Email/SMS.</p>
+                    <textarea class="w-full bg-slate-700 border-none rounded-xl p-3 text-sm text-white mb-4 outline-none" rows="3" placeholder="Type message..."></textarea>
+                    <button class="bg-pink-600 w-full py-3 rounded-xl font-bold hover:bg-pink-700 transition">Execute Broadcast</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

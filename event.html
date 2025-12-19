@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | VVWU Fest 2026</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --soft-pink: #fdf2f8;
+        }
+
+        body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; }
+
+        /* Filter Pills */
+        .filter-btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+		.navbar {
+            background-color: #ffebee; /* Light pink */
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar li {
+            float: left;
+        }
+
+        .navbar li a {
+            display: block;
+            color: #333;
+            text-align: center;
+            padding: 18px 24px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .navbar li a:hover {
+            background-color: white;
+            color: #d81b60; /* Deeper pink for hover text */
+        }
+
+        .filter-btn.active {
+            background: var(--primary-pink);
+            color: white;
+            border-color: var(--primary-pink);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.2);
+        }
+
+        /* Event Card Styling */
+        .event-card {
+            border-radius: 30px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .event-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.1);
+        }
+
+        .event-img-container {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-pink);
+            z-index: 10;
+        }
+
+        .event-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .event-card:hover .event-overlay { opacity: 1; }
+
+        .btn-register-sm {
+            background: var(--primary-pink);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-register-sm:hover {
+            background: #be185d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar">
+        <ul>
+            <li><a href="example.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="event.html">Event</a></li>
+            <li><a href="register.html">Student Registration</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="recipt.html">Receipt Generation Page</a></li>
+            <li><a href="dash.html">Dashboard</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+		<span class="text-3xl font-extrabold tracking-tighter text-pink-600">VVWU<span class="text-gray-800">2026</span></span>
+    </nav>
+    <section class="pt-32 pb-12 bg-white">
+	 
+        <div class="container text-center">
+            <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-4" data-aos="fade-down">Explore <span class="text-pink-600">Events</span></h1>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto mb-10">Discover competitions, workshops, and performances. Grab your spot before registrations close!</p>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+                <button class="filter-btn active">All Events</button>
+                <button class="filter-btn">Cultural</button>
+                <button class="filter-btn">Technical</button>
+                <button class="filter-btn">Sports</button>
+                <button class="filter-btn">Literary</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24">
+        <div class="container">
+            <div class="row g-6">
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card">
+                        <div class="event-img-container">
+                            <span class="event-badge uppercase tracking-tighter">🔥 Trending</span>
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Dance">
+                            <div class="event-overlay">
+                                <span class="text-white text-sm"><i class="fas fa-users mr-2"></i> Team size: 4-8 members</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-pink-600 font-bold text-xs tracking-widest uppercase">Cultural</span>
+                                <span class="text-slate-400 font-bold">₹100</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Beat The Heat: Dance Battle</h3>
+                            <p class="text-slate-500 text-sm mb-5 leading-relaxed">Show off your moves in the biggest inter-college group dance competition. Style: Open.</p>
+                            <div class="flex items-center gap-4 text-slate-600 text-sm font-semibold mb-6">
+                                <span><i class="far fa-calendar-alt mr-1 text-pink-500"></i> March 15</span>
+                                <span><i class="far fa-clock mr-1 text-pink-500"></i> 10:00 AM</span>
+                            </div>
+                            <a href="#register" class="btn-register-sm">Register Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card">
+                        <div class="event-img-container">
+                            <span class="event-badge uppercase tracking-tighter">💻 Tech</span>
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Hackathon">
+                            <div class="event-overlay">
+                                <span class="text-white text-sm"><i class="fas fa-laptop-code mr-2"></i> Laptop Required</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Technical</span>
+                                <span class="text-slate-400 font-bold">₹100</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">Code-A-Thon 2026</h3>
+                            <p class="text-slate-500 text-sm mb-5 leading-relaxed">24-hour hackathon to build solutions for social empowerment. Mentors from top MNCs.</p>
+                            <div class="flex items-center gap-4 text-slate-600 text-sm font-semibold mb-6">
+                                <span><i class="far fa-calendar-alt mr-1 text-blue-500"></i> March 16</span>
+                                <span><i class="far fa-clock mr-1 text-blue-500"></i> 09:00 AM</span>
+                            </div>
+                            <a href="#register" class="btn-register-sm bg-blue-600 hover:bg-blue-700">Register Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card">
+                        <div class="event-img-container">
+                            <span class="event-badge uppercase tracking-tighter">👗 Glamour</span>
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Fashion">
+                            <div class="event-overlay">
+                                <span class="text-white text-sm"><i class="fas fa-crown mr-2"></i> Grand Prize: ₹25k</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-purple-600 font-bold text-xs tracking-widest uppercase">Fashion</span>
+                                <span class="text-slate-400 font-bold">₹100</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3">The Runway Queen</h3>
+                            <p class="text-slate-500 text-sm mb-5 leading-relaxed">Walking the talk! A fashion show celebrating traditional weaves with a modern twist.</p>
+                            <div class="flex items-center gap-4 text-slate-600 text-sm font-semibold mb-6">
+                                <span><i class="far fa-calendar-alt mr-1 text-purple-500"></i> March 17</span>
+                                <span><i class="far fa-clock mr-1 text-purple-500"></i> 06:00 PM</span>
+                            </div>
+                            <a href="#register" class="btn-register-sm bg-purple-600 hover:bg-purple-700">Register Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-16">
+                <button class="border-2 border-slate-200 text-slate-600 px-8 py-3 rounded-2xl font-bold hover:bg-slate-50 transition">
+                    Load More Events <i class="fas fa-sync-alt ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-pink-600 rounded-[50px] mx-4 mb-20 text-center text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        <div class="container relative z-10">
+            <h2 class="text-4xl font-black mb-6">Don't Miss the Magic!</h2>
+            <p class="text-pink-100 text-lg mb-8 max-w-xl mx-auto">Early bird registrations are filling fast. Secure your spot in the most awaited women's university fest.</p>
+            <button class="bg-white text-pink-600 px-10 py-4 rounded-2xl font-black text-xl hover:scale-105 transition shadow-2xl">
+                BULK REGISTRATION (GET 10% OFF)
+            </button>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        // Simple Filter Logic (Visual only)
+        $('.filter-btn').click(function() {
+            $('.filter-btn').removeClass('active');
+            $(this).addClass('active');
+        });
+    </script>
+</body>
+</html>

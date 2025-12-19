@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVWU | Professional Fest Portal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --dark-pink: #be185d;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            overflow-x: hidden; 
+            cursor: none; /* Required for custom sparkle cursor */
+        }
+
+        /* Sparkle Cursor Effects */
+        #custom-cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #fbcfe8;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fly 0.8s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        .navbar {
+            background-color: #ffebee; /* Light pink */
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar li {
+            float: left;
+        }
+
+        .navbar li a {
+            display: block;
+            color: #333;
+            text-align: center;
+            padding: 18px 24px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .navbar li a:hover {
+            background-color: white;
+            color: #d81b60; /* Deeper pink for hover text */
+        }
+
+        /* Active/current page styling */
+        .navbar li a.active {
+            background-color: white;
+            color: #d81b60;
+            font-weight: bold;
+        }
+
+        /* Responsive: stack vertically on small screens */
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-direction: column;
+            }
+            .navbar li a {
+                padding: 14px;
+            }
+        }
+
+        /* Professional Gradient Backgrounds */
+        .hero-section {
+            background: radial-gradient(circle at top right, #fdf2f8, #ffffff);
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #fce7f3;
+            transition: transform 0.3s ease;
+        }
+
+        .registration-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .cta-glow {
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(236, 72, 153, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.4); }
+        }
+		/* Footer Styles */
+        .footer-link { color: #94a3b8; transition: color 0.3s; text-decoration: none; }
+        .footer-link:hover { color: var(--primary-pink); }
+        
+        .cta-glow { animation: glow 2s infinite; }
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(236, 72, 153, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.4); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="example.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="event.html">Event</a></li>
+            <li><a href="register.html">Student Registration</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="recipt.html">Receipt Generation Page</a></li>
+            <li><a href="dash.html">Dashboard</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+		<span class="text-3xl font-extrabold tracking-tighter text-pink-600">VVWU<span class="text-gray-800">2026</span></span>
+    </nav>
+
+    <section id="home" class="hero-section pt-32 pb-20">
+        <div class="container mx-auto px-6">
+            <div id="mainCarousel" class="carousel slide carousel-fade mb-20" data-bs-ride="carousel">
+                <div class="carousel-inner rounded-[40px] shadow-2xl overflow-hidden">
+                    <div class="carousel-item active" data-bs-interval="3000">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVSCPmh7cfMQG80vwwr-yNhUzitmjYqJC9WYoGn-DV4SLv6n5hvH6KM4Q&s" class="d-block w-100 h-[600px] object-cover" alt="Fest">
+                        <div class="carousel-caption d-none d-md-block bg-black/30 backdrop-blur-md rounded-2xl p-6 mb-10">
+                            <h2 class="text-4xl font-bold">Limitless Creativity</h2>
+                            <p>Join the biggest women's university fest in the region.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz3URkNpyajPny-VZYIyKOjGWTcI2fm325ePwn8FEk-ZqVmbuu7LcTYSw&s" class="d-block w-100 h-[600px] object-cover" alt="Fest">
+                        <div class="carousel-caption d-none d-md-block bg-black/30 backdrop-blur-md rounded-2xl p-6 mb-10">
+                            <h2 class="text-4xl font-bold">Unforgettable Nights</h2>
+                            <p>Experience performances from top national artists.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                    <span class="bg-pink-600 p-3 rounded-full"><i class="fas fa-chevron-left"></i></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                    <span class="bg-pink-600 p-3 rounded-full"><i class="fas fa-chevron-right"></i></span>
+                </button>
+            </div>
+
+            <div class="text-center" data-aos="zoom-in">
+                <span class="px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-bold text-sm uppercase tracking-widest">Early Bird Open</span>
+                <h1 class="text-6xl font-extrabold text-gray-900 mt-6 mb-8">Empower Your <span class="text-pink-600">Future</span></h1>
+                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Register today for our flagship events. Single entry fee for any primary event starts at just ₹100.</p>
+                
+                <a href="register.html" class="cta-glow bg-pink-600 text-white px-12 py-5 rounded-2xl text-2xl font-bold inline-block hover:bg-pink-700 transition transform hover:scale-105 shadow-xl">
+                    REGISTER NOW <span class="ml-4 border-l pl-4 border-pink-400">₹100</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap items-center">
+                <div class="w-full lg:w-1/2 mb-12 lg:mb-0" data-aos="fade-right">
+                    <h2 class="text-5xl font-extrabold mb-6">Student <span class="text-pink-600">Portal</span></h2>
+                    <p class="text-lg text-gray-600 mb-8">Fill in your details below. After registration, you will be redirected to the secure payment gateway to pay the ₹100 registration fee.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fas fa-id-card text-pink-600 text-2xl"></i>
+                            <span class="font-semibold text-gray-700">Instant Receipt Generation</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fas fa-bolt text-pink-600 text-2xl"></i>
+                            <span class="font-semibold text-gray-700">Access to Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 lg:pl-12" data-aos="fade-left">
+                    <form class="registration-card p-10 shadow-2xl">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2">Full Name</label>
+                                <input type="text" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-bold mb-2">Student ID</label>
+                                <input type="text" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="VV-2026-000">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-bold mb-2">Select Event</label>
+                            <select class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500">
+                                <option>Cultural Dance Competition - ₹100</option>
+                                <option>Tech Innovation Hackathon - ₹100</option>
+                                <option>Fashion Runway - ₹100</option>
+                                <option>Sports Meet - ₹100</option>
+                            </select>
+                        </div>
+                        <div class="bg-pink-50 p-6 rounded-2xl mb-8 flex justify-between items-center">
+                            <div>
+                                <p class="text-pink-600 font-bold text-sm uppercase">Total Payable</p>
+                                <p class="text-3xl font-black text-gray-800">₹100.00</p>
+                            </div>
+                            <i class="fas fa-ticket-alt text-4xl text-pink-200"></i>
+                        </div>
+                        <button type="button" href ="payment.html"class="w-full bg-gray-900 text-white py-5 rounded-2xl font-bold text-xl hover:bg-black transition shadow-lg">
+                            PROCEED TO PAYMENT
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+		<footer class="bg-slate-900 text-white pt-20 pb-10">
+        <div class="container">
+            <div class="row g-5 mb-16">
+                <div class="col-lg-4">
+                    <h3 class="text-3xl font-black text-pink-500 mb-6">VVWU<span class="text-white">2026</span></h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Empowering women through excellence in education, culture, and innovation. Join us for a journey of a lifetime.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="font-bold mb-6 text-lg">Quick Links</h5>
+                    <ul class="list-unstyled space-y-3">
+                        <li><a href="#home" class="footer-link">Home</a></li>
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#events" class="footer-link">Our Events</a></li>
+                        <li><a href="#register" class="footer-link">Registration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="font-bold mb-6 text-lg">Participant Support</h5>
+                    <ul class="list-unstyled space-y-3">
+                        <li><a href="#" class="footer-link">Dashboard Login</a></li>
+                        <li><a href="#" class="footer-link">Payment FAQ</a></li>
+                        <li><a href="#" class="footer-link">Download Receipt</a></li>
+                        <li><a href="#" class="footer-link">Admin Access</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="font-bold mb-6 text-lg">Contact Us</h5>
+                    <ul class="list-unstyled space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-pink-500 mt-1"></i>
+                            <span class="text-slate-400">Athwa Lines, Surat, Gujarat 395001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-pink-500"></i>
+                            <span class="text-slate-400">+91 261 2300000</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-pink-500"></i>
+                            <span class="text-slate-400">info@vvwu.edu.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-slate-800 mb-8">
+            <div class="flex flex-col md:row justify-between items-center text-slate-500 text-sm">
+                <p>© 2026 Vanita Vishram Women's University. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </section>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            AOS.init({ duration: 1000, once: true });
+
+            // Navbar Scroll Logic
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 50) {
+                    $('#mainNav').addClass('scrolled');
+                } else {
+                    $('#mainNav').removeClass('scrolled');
+                }
+            });
+
+            // Professional Sparkle Cursor Logic
+            const cursor = $('#custom-cursor');
+            
+            $(document).on('mousemove', function(e) {
+                // Move main cursor
+                cursor.css({
+                    left: e.clientX + 'px',
+                    top: e.clientY + 'px'
+                });
+
+                // Generate Sparkles
+                if (Math.random() > 0.8) {
+                    createSparkle(e.clientX, e.clientY);
+                }
+            });
+
+            function createSparkle(x, y) {
+                const sparkle = $('<div class="sparkle"></div>');
+                const xMove = (Math.random() - 0.5) * 100;
+                const yMove = (Math.random() - 0.5) * 100;
+
+                sparkle.css({
+                    left: x + 'px',
+                    top: y + 'px',
+                    '--x': xMove + 'px',
+                    '--y': yMove + 'px'
+                });
+
+                $('body').append(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+
+            // Smooth Scroll for Nav Links
+            $('.nav-link').on('click', function(e) {
+                if (this.hash !== "") {
+                    e.preventDefault();
+                    const hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 80
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
